@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="fi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lappiksen PUMPFOIL KURSSIT – Opi pumppaamaan nopeasti ja turvallisesti</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            deep: '#04121d',
+            ocean: '#072235',
+            aqua: '#22d3ee',
+            tealAccent: '#0ea5e9',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Kiinteä, tyylikäs taustakuva joka pysyy paikoillaan skrollatessa */
+    .fixed-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      background-image: url('photo_2026-12-18_10-56-13.jpg');
+      background-size: cover;
+      background-position: center 42%;
+      background-repeat: no-repeat;
+      transform: scale(1.03);
+    }
+
+    /* Tumma gradientti taustakuvan päällä, jotta tekstit erottuvat aina terävästi */
+    .fixed-bg-scrim {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 18% 22%, rgba(34, 211, 238, 0.16), transparent 44%),
+        radial-gradient(circle at 82% 72%, rgba(14, 165, 233, 0.14), transparent 46%),
+        linear-gradient(180deg, rgba(3, 13, 22, 0.80) 0%, rgba(4, 18, 29, 0.72) 40%, rgba(3, 13, 22, 0.88) 100%);
+    }
+
+    /* Hienovarainen verkkokuvio taustalla */
+    .fixed-bg-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+      background-size: 40px 40px;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.45), rgba(0,0,0,0.12) 60%, rgba(0,0,0,0.35));
+    }
+
+    /* Toissijainen parallax-banneri (Lappis-lippu & välineet) */
+    .parallax-banner {
+      position: relative;
+      background-image: url('photo_2026-12-18_11-05-15.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+    @media (max-width: 768px) {
+      .parallax-banner {
+        background-attachment: scroll;
+      }
+    }
+
+    /* Pieni kelluva efekti korostuselementeille */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    .animate-float {
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+
+    /* Glassmorphism-kortit */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.045);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    .glass-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(34, 211, 238, 0.45);
+      box-shadow: 0 20px 40px -15px rgba(34, 211, 238, 0.18);
+    }
+
+    /* Scroll-reveal animaatiot */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Hienovarainen navigaation muutos skrollatessa */
+    .nav-scrolled {
+      background: rgba(4, 18, 29, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Lightbox-animaatio */
+    #lightbox {
+      transition: opacity 0.25s ease;
+    }
+    #lightbox img {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  </style>
+</head>
+<body class="font-sans text-slate-100 antialiased selection:bg-cyan-400 selection:text-slate-950 overflow-x-hidden">
+
+  <!-- Kiinteä taustakuva & tummennuskerrokset -->
+  <div class="fixed-bg"></div>
+  <div class="fixed-bg-scrim"></div>
+  <div class="fixed-bg-overlay"></div>
+
+  <!-- Ylänavigaatio -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+      <a href="#alku" class="flex items-center gap-2.5 group">
+        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400 to-sky-600 flex items-center justify-center shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform">
+          <!-- Tyylitelty aalto/foil SVG-ikoni -->
+          <svg class="w-5 h-5 text-slate-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 15c2.5-2.5 5-2.5 7.5 0s5 2.5 7.5 0 4-2.5 5-1.5"/>
+            <path d="M7 10l10-3"/>
+            <path d="M12 8.5v5.5"/>
+          </svg>
+        </span>
+        <div class="leading-tight">
+          <span class="block text-sm sm:text-base font-extrabold tracking-wide text-white">LAPPIKSEN</span>
+          <span class="block text-[10px] sm:text-xs font-semibold tracking-widest text-cyan-300 uppercase">Pumpfoil Kurssit</span>
+        </div>
+      </a>
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-200">
+        <a href="#miksi" class="hover:text-cyan-300 transition-colors">Miksi kurssi?</a>
+        <a href="#valineet" class="hover:text-cyan-300 transition-colors">Välineet &amp; tiimi</a>
+        <a href="#kuvat" class="hover:text-cyan-300 transition-colors">Fiiliksiä vesiltä</a>
+        <a href="#varaa" class="px-5 py-2.5 rounded-full bg-cyan-400 text-slate-950 font-semibold hover:bg-cyan-300 shadow-lg shadow-cyan-500/25 transition-all hover:scale-[1.03]">
+          Varaa kurssi
+        </a>
+      </nav>
+
+      <!-- Mobiilinapin pikalinkki -->
+      <a href="#varaa" class="md:hidden px-4 py-2 rounded-full bg-cyan-400 text-slate-950 text-xs font-bold shadow-md shadow-cyan-500/20">
+        Varaa tästä
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO-OSIO -->
+    <section id="alku" class="relative min-h-screen flex items-center justify-center pt-24 pb-16 px-4 sm:px-6 lg:px-8">
+      <!-- Hienovarainen hehkuva korostuspallo taustalla -->
+      <div class="pointer-events-none absolute top-1/4 left-1/2 -translate-x-1/2 w-[520px] h-[520px] rounded-full bg-cyan-500/10 blur-[120px] animate-float"></div>
+
+      <div class="relative max-w-4xl mx-auto text-center">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-cyan-400/25 text-cyan-300 text-xs sm:text-sm font-medium mb-6 reveal visible">
+          <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+          Ammattitason välineet &amp; kokeneet opettajat
+        </div>
+
+        <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-[1.08] mb-6 reveal visible">
+          Lappiksen <br class="hidden sm:inline" />
+          <span class="bg-gradient-to-r from-cyan-300 via-sky-300 to-cyan-400 bg-clip-text text-transparent">
+            PUMPFOIL KURSSIT
+          </span>
+        </h1>
+
+        <p class="max-w-2xl mx-auto text-base sm:text-xl text-slate-300 leading-relaxed mb-10 reveal visible">
+          Opi pumppaamaan turvallisesti, helposti ja ilman turhaa säätöä. Mahdollisuus päästä lentoon jo <span class="text-white font-semibold">1 tunnin aikana</span> Scoot-pumppilaudan avulla.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 reveal visible">
+          <a href="#varaa" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl bg-gradient-to-r from-cyan-400 to-sky-400 text-slate-950 font-bold text-base shadow-xl shadow-cyan-500/25 hover:shadow-cyan-400/40 hover:scale-[1.03] transition-all">
+            Varaa pumpfoil-kurssi tästä
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+            </svg>
+          </a>
+          <a href="#miksi" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl bg-white/5 border border-white/15 text-white font-semibold text-base hover:bg-white/10 transition-all">
+            Miksi kurssille?
+          </a>
+        </div>
+
+        <!-- Pienet kohokohdat heron alla -->
+        <div class="mt-14 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto reveal visible">
+          <div class="glass-card rounded-2xl p-4 text-center">
+            <div class="text-2xl font-extrabold text-cyan-300">~1 h</div>
+            <div class="text-xs sm:text-sm text-slate-300 mt-1">Mahdollisuus oppia pumppaamaan</div>
+          </div>
+          <div class="glass-card rounded-2xl p-4 text-center">
+            <div class="text-2xl font-extrabold text-cyan-300">Scoot</div>
+            <div class="text-xs sm:text-sm text-slate-300 mt-1">Helppo &amp; turvallinen pumppilauta</div>
+          </div>
+          <div class="glass-card rounded-2xl p-4 text-center">
+            <div class="text-2xl font-extrabold text-cyan-300">Pro</div>
+            <div class="text-xs sm:text-sm text-slate-300 mt-1">Ammattilaitteet &amp; opettajat</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2B. VÄLINEET, SCOOT-PUMPPILAUTA & LAPPIS-TIIMI (KUVAKORTIT) -->
+    <section id="valineet" class="py-12 sm:py-20 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto space-y-6">
+        <!-- Scoot-pumppilauta feature-kortti -->
+        <div class="glass-card rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch reveal">
+          <button type="button" data-lightbox-src="photo_2026-12-18_10-56-44.jpg" data-lightbox-caption="Scoot-pumppilauta: helppo ja turvallinen tapa oppia pumppaamaan suoraan laiturilta."
+            class="lg:col-span-6 relative aspect-[4/3] lg:aspect-auto min-h-[280px] overflow-hidden group cursor-zoom-in text-left">
+            <img src="photo_2026-12-18_10-56-44.jpg" alt="Harrastaja nousee laiturilta Scoot-pumppilaudalle" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700" onerror="this.src='https://placehold.co/900x700/072235/22d3ee?text=Scoot+Pumppilauta'">
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent"></div>
+            <span class="absolute bottom-4 left-4 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-950/70 backdrop-blur-md border border-white/15 text-xs font-medium text-cyan-300">
+              Scoot-pumppilauta · Klikkaa suuremmaksi
+            </span>
+          </button>
+          <div class="lg:col-span-6 p-7 sm:p-10 flex flex-col justify-center">
+            <span class="text-cyan-300 font-semibold text-xs uppercase tracking-widest mb-2">Nopein tie lentoon</span>
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-white mb-4">Scoot-pumppilauta</h3>
+            <p class="text-slate-200 text-sm sm:text-base leading-relaxed mb-6">
+              Scoot-pumppilaudan ohjaustangon ansiosta löydät tasapainon, asennon ja pumppauksen rytmin heti ensimmäisillä yrityksillä. Lähtö laiturilta on hallittua, turvallista ja hauskaa – ilman turhia kaatumisia.
+            </p>
+            <div class="flex flex-wrap gap-2.5 text-xs font-medium text-cyan-200">
+              <span class="px-3.5 py-1.5 rounded-full bg-cyan-400/10 border border-cyan-400/25">Vakaa lähtö laiturilta</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-cyan-400/10 border border-cyan-400/25">Turvallinen oppia</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-cyan-400/10 border border-cyan-400/25">Oikea rytmi heti</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ammattilaitteet & kokeneet opettajat -split -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="glass-card rounded-3xl overflow-hidden flex flex-col reveal">
+            <button type="button" data-lightbox-src="photo_2026-12-18_11-05-27.jpg" data-lightbox-caption="Ammattitason Duotone- ja SABFOIL-setit valmiina laiturilla."
+              class="relative aspect-[4/3] overflow-hidden group cursor-zoom-in">
+              <img src="photo_2026-12-18_11-05-27.jpg" alt="Duotone ja SABFOIL pumpfoil-välineet laiturilla" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" onerror="this.src='https://placehold.co/800x600/072235/22d3ee?text=Ammattilaitteet'">
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
+            </button>
+            <div class="p-6 sm:p-7">
+              <h3 class="text-xl font-bold text-white mb-2">Ammattilaitteet</h3>
+              <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                Kurssilla pääset testaamaan huippuluokan Duotone- ja SABFOIL-välineitä, jotka on valittu juuri oppimiseen ja helppoon pumppaamiseen.
+              </p>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-3xl overflow-hidden flex flex-col reveal">
+            <button type="button" data-lightbox-src="photo_2026-12-18_11-05-20.jpg" data-lightbox-caption="Kokeneet opettajat neuvovat oikeat asetukset ja tekniikan hiilikuitufoilin ja Scoot-laudan kanssa."
+              class="relative aspect-[4/3] overflow-hidden group cursor-zoom-in">
+              <img src="photo_2026-12-18_11-05-20.jpg" alt="Opettaja hiilikuitufoilin ja Scoot-laudan kanssa" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700" onerror="this.src='https://placehold.co/800x600/072235/22d3ee?text=Opettaja+%26+Kalusto'">
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
+            </button>
+            <div class="p-6 sm:p-7">
+              <h3 class="text-xl font-bold text-white mb-2">Kokeneet opettajat</h3>
+              <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                Saat suoraan käytännössä hyväksi todetut vinkit välineiden säätöihin, lähtötekniikkaan ja kehonpainon hallintaan – askel kerrallaan.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lappis-tiimi & tunnelma -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+          <div class="md:col-span-5 glass-card rounded-3xl overflow-hidden relative min-h-[300px] group reveal">
+            <button type="button" data-lightbox-src="photo_2026-12-18_11-05-41.jpg" data-lightbox-caption="Lappis Wingfoil & Pumpfoil – turvallisuusvarusteet ja aito vesilajihenki."
+              class="w-full h-full block cursor-zoom-in">
+              <img src="photo_2026-12-18_11-05-41.jpg" alt="Lappis Wingfoil rashguard ja Gath-kypärä laiturilla" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" onerror="this.src='https://placehold.co/700x900/072235/22d3ee?text=Lappis+Tiimi'">
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/15 to-transparent"></div>
+              <div class="absolute bottom-5 left-5 right-5 text-left">
+                <span class="inline-block px-2.5 py-1 rounded-lg bg-cyan-400/20 text-cyan-300 text-[11px] font-semibold mb-1.5">Lappis-tiimi</span>
+                <p class="text-white font-bold text-lg">Aitoa tekemisen meininkiä</p>
+                <p class="text-slate-300 text-xs mt-0.5">Turvallisuusvarusteet ja kannustava ohjaus kuuluvat aina kurssiin.</p>
+              </div>
+            </button>
+          </div>
+
+          <div class="md:col-span-7 glass-card rounded-3xl overflow-hidden relative min-h-[300px] group reveal">
+            <button type="button" data-lightbox-src="photo_2026-12-18_10-56-19.jpg" data-lightbox-caption="Hyvä fiilis ja rento kurssiporukka laiturilla."
+              class="w-full h-full block cursor-zoom-in">
+              <img src="photo_2026-12-18_10-56-19.jpg" alt="Kurssiporukka laiturilla foililaudan kanssa" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" onerror="this.src='https://placehold.co/1000x700/072235/22d3ee?text=Kurssitunnelma'">
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/15 to-transparent"></div>
+              <div class="absolute bottom-5 left-5 right-5 text-left">
+                <span class="inline-block px-2.5 py-1 rounded-lg bg-cyan-400/20 text-cyan-300 text-[11px] font-semibold mb-1.5">Tunnelma</span>
+                <p class="text-white font-bold text-lg">Yhdessä oppimista ja onnistumisen iloa</p>
+                <p class="text-slate-300 text-xs mt-0.5">Tule yksin tai porukalla – pääset heti kiinni pumpfoilauksen fiilikseen.</p>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2C. PARALLAX-BANNERI (Lappis-lippu & välineet nurmella) -->
+    <section class="parallax-banner my-10 sm:my-16 border-y border-white/10">
+      <div class="bg-slate-950/65 backdrop-blur-[2px] py-20 sm:py-28 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto text-center reveal">
+          <span class="inline-block px-4 py-1.5 rounded-full bg-cyan-400/15 border border-cyan-400/35 text-cyan-300 text-xs font-semibold uppercase tracking-widest mb-4">
+            Lappis Action Since 2006
+          </span>
+          <h2 class="text-3xl sm:text-5xl font-extrabold text-white leading-tight mb-5">
+            Valmis kattaus vesille – sinä vain tulet paikalle
+          </h2>
+          <p class="text-slate-200 text-base sm:text-lg max-w-2xl mx-auto mb-8">
+            Laadukas valikoima foililautoja, pumppilautoja ja varusteita on valmiina rannassa. Klikkaa bannerikuvaa alta galleriasta tarkastellaksesi sitä koko näytöllä.
+          </p>
+          <a href="#varaa" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-2xl bg-cyan-400 text-slate-950 font-bold hover:bg-cyan-300 shadow-lg shadow-cyan-500/25 transition-all hover:scale-[1.03]">
+            Varaa oma kurssisi tästä
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. KUVAGALLERIA: FIILIKSIÄ VESILTÄ (KAIKKI 10 KUVAA + LIGHTBOX) -->
+    <section id="kuvat" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+          <span class="text-cyan-300 font-semibold text-xs sm:text-sm uppercase tracking-widest">Galleria</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2 mb-3">
+            Fiiliksiä vesiltä
+          </h2>
+          <p class="text-slate-300 text-sm sm:text-base">
+            Klikkaa mitä tahansa kuvaa avataksesi sen koko näytön kokoisena.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+          <!-- Toimintakuva 1 -->
+          <button type="button" data-lightbox-src="photo_2026-12-18_11-03-34.jpg" data-lightbox-caption="Pumpfoil-actionia ja lennon tuntumaa vesillä."
+            class="glass-card rounded-2xl overflow-hidden group aspect-[4/5] relative cursor-zoom-in reveal">
+            <img src="photo_2026-12-18_11-03-34.jpg" alt="Pumpfoil-harrastaja lennossa vesillä" class="w-full h-full object-cover object-top group-hover:scale-110 transition-transform duration-500" onerror="this.src='https://placehold.co/600x750/072235/22d3ee?text=Action+1'">
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent opacity-80 group-hover:opacity-100 transition-opacity"></div>
+          </button>
+
+          <!-- Toimintakuva 2 -->
+          <button type="button" data-lightbox-src="photo_2026-12-18_11-03-37.jpg" data-lightbox-caption="Tasapainon hakua ja pumppauksen rytmiä."
+            class="glass-card rounded-2xl overflow-hidden group aspect-[4/5] relative cursor-zoom-in reveal">
+            <img src="photo_2026-12-18_11-03-37.jpg" alt="Tasapainoilua pumpfoil-laudalla" class="w-full h-full object-cover object-top group-hover:scale-110 transition-transform duration-500" onerror="this.src='https://placehold.co/600x750/072235/22d3ee?text=Action+2'">
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent opacity-80 group-hover:opacity-100 transition-opacity"></div>
+          </button>
+
+          <!-- Toimintakuva 3 -->
+          <button type="button" data-lightbox-src="photo_2026-12-18_11-05-36.jpg" data-lightbox-caption="Sulavaa liukua veden pinnan yläpuolella."
+            class="glass-card rounded-2xl overflow-hidden group aspect-[4/5] relative cursor-zoom-in reveal">
+            <img src="photo_2026-12-18_11-05-36.jpg" alt="Sulavaa pumpfoilausta" class="w-full h-full object-cover object-top group-hover:scale-110 transition-transform duration-500" onerror="this.src='https://placehold.co/600x750/072235/22d3ee?text=Action+3'">
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent opacity-80 group-hover:opacity-100 transition-opacity"></div>
+          </button>
+
+          <!-- Scoot -->
+          <button type="button" data-lightbox-src="photo_2026-12-18_10-56-44.jpg" data-lightbox-caption="Lähtö laiturilta Scoot-pumppilaudalla."
+            class="glass-card rounded-2xl overflow-hidden group aspect-[4/5] relative cursor-zoom-in reveal">
+            <img src="photo_2026-12-18_10-56-44.jpg" alt="Scoot-pumppilauta laiturilla" class="w-full h-full object-cover object-top group-hover:scale-110 transition-transform duration-500" onerror="this.src='https://placehold.co/600x750/072235/22d3ee?text=Scoot'">
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent opacity-80 group-hover:opacity-100 transition-opacity"></div>
+          </button>
+
+          <!-- Taustan sankari-kuva -->
+          <button type="button" data-lightbox-src="photo_2026-12-18_10-56-13.jpg" data-lightbox-caption="Lappis pumpfoil-taidonnäyte veden päällä."
+            class="glass-card rounded-2xl overflow-hidden group aspect-[4/5] relative cursor-zoom-in reveal">
+            <img src="photo_2026-12-18_10-56-13.jpg" alt="Lappis pumpfoil taidonnäyte" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" onerror="this.src='https://placehold.co/600x750/072235/22d3ee?text=Lappis'">
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent opacity-80 group-hover:opacity-100 transition-opacity"></div>
+          </button>
+
+          <!-- Kalusto -->
+          <button type="button" data-lightbox-src="photo_2026-12-18_11-05-27.jpg" data-lightbox-caption="Duotone & SABFOIL setit valmiina laiturilla."
+            class="glass-card rounded-2xl overflow-hidden group aspect-[4/5] relative cursor-zoom-in reveal">
+            <img src="photo_2026-12-18_11-05-27.jpg" alt="Duotone ja SABFOIL välineet" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" onerror="this.src='https://placehold.co/600x750/072235/22d3ee?text=Kalusto'">
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent opacity-80 group-hover:opacity-100 transition-opacity"></div>
+          </button>
+
+          <!-- Opettaja -->
+          <button type="button" data-lightbox-src="photo_2026-12-18_11-05-20.jpg" data-lightbox-caption="Hiilikuitufoil ja Scoot-lauta opettajan esittelyssä."
+            class="glass-card rounded-2xl overflow-hidden group aspect-[4/5] relative cursor-zoom-in reveal">
+            <img src="photo_2026-12-18_11-05-20.jpg" alt="Opettaja ja hiilikuitufoil" class="w-full h-full object-cover object-top group-hover:scale-110 transition-transform duration-500" onerror="this.src='https://placehold.co/600x750/072235/22d3ee?text=Opettaja'">
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent opacity-80 group-hover:opacity-100 transition-opacity"></div>
+          </button>
+
+          <!-- Lappis-paita -->
+          <button type="button" data-lightbox-src="photo_2026-12-18_11-05-41.jpg" data-lightbox-caption="Lappis Wingfoil -rashguard ja Gath-kypärä."
+            class="glass-card rounded-2xl overflow-hidden group aspect-[4/5] relative cursor-zoom-in reveal">
+            <img src="photo_2026-12-18_11-05-41.jpg" alt="Lappis Wingfoil paita ja kypärä" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" onerror="this.src='https://placehold.co/600x750/072235/22d3ee?text=Tiimi'">
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent opacity-80 group-hover:opacity-100 transition-opacity"></div>
+          </button>
+
+          <!-- Laituriryhmä -->
+          <button type="button" data-lightbox-src="photo_2026-12-18_10-56-19.jpg" data-lightbox-caption="Kurssiporukka valmistautuu veteenmenoon laiturilla."
+            class="glass-card rounded-2xl overflow-hidden group aspect-[4/5] relative cursor-zoom-in reveal">
+            <img src="photo_2026-12-18_10-56-19.jpg" alt="Ryhmä laiturilla" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" onerror="this.src='https://placehold.co/600x750/072235/22d3ee?text=Ryhma'">
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent opacity-80 group-hover:opacity-100 transition-opacity"></div>
+          </button>
+
+          <!-- Rantasetup -->
+          <button type="button" data-lightbox-src="photo_2026-12-18_11-05-15.jpg" data-lightbox-caption="Lappiksen lippu ja kurssikalusto valmiina rannassa."
+            class="glass-card rounded-2xl overflow-hidden group aspect-[4/5] relative cursor-zoom-in reveal">
+            <img src="photo_2026-12-18_11-05-15.jpg" alt="Lappis lippu ja välineet rannassa" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" onerror="this.src='https://placehold.co/600x750/072235/22d3ee?text=Ranta'">
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent opacity-80 group-hover:opacity-100 transition-opacity"></div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. VARAUS / YHTEYDENOTTO -->
+    <section id="varaa" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto">
+        <div class="glass-card rounded-3xl p-7 sm:p-12 border border-cyan-400/25 shadow-2xl shadow-cyan-950/50 reveal">
+          <div class="text-center mb-10">
+            <span class="text-cyan-300 font-semibold text-xs sm:text-sm uppercase tracking-widest">Ilmoittaudu & kysy lisää</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2 mb-3">
+              Varaa pumpfoil-kurssi tästä
+            </h2>
+            <p class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto">
+              Täytä tietosi alle, niin valmistamme viestin suoraan Lappiksen sähköpostiin (<span class="text-cyan-300 font-medium">info@lappis.fi</span>).
+            </p>
+          </div>
+
+          <form id="bookingForm" class="space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="name" class="block text-sm font-medium text-slate-200 mb-1.5">Nimi</label>
+                <input type="text" id="name" required placeholder="Esim. Matti Meikäläinen"
+                  class="w-full px-4 py-3 rounded-xl bg-slate-950/60 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 transition-all" />
+              </div>
+              <div>
+                <label for="email" class="block text-sm font-medium text-slate-200 mb-1.5">Sähköposti</label>
+                <input type="email" id="email" required placeholder="nimi@esimerkki.fi"
+                  class="w-full px-4 py-3 rounded-xl bg-slate-950/60 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 transition-all" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="phone" class="block text-sm font-medium text-slate-200 mb-1.5">Puhelinnumero</label>
+                <input type="tel" id="phone" placeholder="Esim. 040 123 4567"
+                  class="w-full px-4 py-3 rounded-xl bg-slate-950/60 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 transition-all" />
+              </div>
+              <div>
+                <label for="level" class="block text-sm font-medium text-slate-200 mb-1.5">Aiempi kokemus</label>
+                <select id="level"
+                  class="w-full px-4 py-3 rounded-xl bg-slate-950/60 border border-white/15 text-white focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 transition-all">
+                  <option value="Täysin aloittelija">Täysin aloittelija</option>
+                  <option value="Vähän kokemusta foilauksesta">Vähän kokemusta foilauksesta</option>
+                  <option value="Haluaisin oppia pumppaamaan paremmin">Haluaisin oppia pumppaamaan paremmin</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="message" class="block text-sm font-medium text-slate-200 mb-1.5">Viesti / toivotut ajankohdat</label>
+              <textarea id="message" rows="3" placeholder="Kerro vapaasti toiveistasi, ryhmän koosta tai milloin sinulle sopisi..."
+                class="w-full px-4 py-3 rounded-xl bg-slate-950/60 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 transition-all resize-none"></textarea>
+            </div>
+
+            <!-- Ilmoituslaatikko (ilman alert()-kutsua) -->
+            <div id="statusBox" class="hidden rounded-xl p-4 text-sm bg-cyan-400/15 border border-cyan-400/40 text-cyan-200"></div>
+
+            <div class="flex flex-col sm:flex-row items-center gap-4 pt-2">
+              <button type="submit"
+                class="w-full sm:flex-1 inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl bg-gradient-to-r from-cyan-400 to-sky-400 text-slate-950 font-bold text-base shadow-lg shadow-cyan-500/25 hover:shadow-cyan-400/40 hover:scale-[1.02] transition-all">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                </svg>
+                Lähetä sähköposti Lappikselle
+              </button>
+
+              <a href="https://lappis.fi/yhteystiedot" target="_blank" rel="noopener noreferrer"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-white/5 border border-white/15 text-white font-semibold text-sm hover:bg-white/10 transition-all">
+                Siirry lappis.fi yhteystietoihin
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                </svg>
+              </a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Alatunniste -->
+  <footer class="border-t border-white/10 py-10 px-4 sm:px-6 lg:px-8 text-center text-sm text-slate-400">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="font-semibold text-slate-200">Lappiksen PUMPFOIL KURSSIT</p>
+      <p>Yhteydenotto: <a href="mailto:info@lappis.fi" class="text-cyan-300 hover:underline">info@lappis.fi</a> · <a href="https://lappis.fi" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:underline">lappis.fi</a></p>
+    </div>
+  </footer>
+
+  <!-- Lightbox-modaali koko näytön kuville -->
+  <div id="lightbox" class="fixed inset-0 z-[100] hidden items-center justify-center bg-slate-950/92 backdrop-blur-md p-4 sm:p-8" role="dialog" aria-modal="true" aria-label="Kuvan suurennus">
+    <button type="button" id="lightboxClose" aria-label="Sulje kuva"
+      class="absolute top-4 right-4 sm:top-6 sm:right-6 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white flex items-center justify-center transition-colors">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+      </svg>
+    </button>
+    <div class="max-w-5xl w-full flex flex-col items-center gap-4">
+      <img id="lightboxImg" src="" alt="" class="max-h-[80vh] w-auto rounded-2xl shadow-2xl border border-white/15 object-contain" />
+      <p id="lightboxCaption" class="text-slate-200 text-sm sm:text-base text-center max-w-2xl"></p>
+    </div>
+  </div>
+
+  <script>
+    // Navigaatiopalkin taustan muutos skrollatessa
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 40) {
+        navbar.classList.add('nav-scrolled');
+      } else {
+        navbar.classList.remove('nav-scrolled');
+      }
+    });
+
+    // Scroll-reveal animaatiot IntersectionObserverilla
+    const revealElements = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealElements.forEach((el) => observer.observe(el));
+
+    // Varauslomakkeen käsittely -> avaa mailto-linkin Lappikselle
+    const bookingForm = document.getElementById('bookingForm');
+    const statusBox = document.getElementById('statusBox');
+
+    bookingForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const phone = document.getElementById('phone').value.trim() || '-';
+      const level = document.getElementById('level').value;
+      const message = document.getElementById('message').value.trim() || '-';
+
+      const subject = encodeURIComponent(`Pumpfoil-kurssivaraus: ${name}`);
+      const body = encodeURIComponent(
+        `Hei Lappis!\n\n` +
+        `Haluaisin varata / kysyä lisää pumpfoil-kurssista:\n\n` +
+        `Nimi: ${name}\n` +
+        `Sähköposti: ${email}\n` +
+        `Puhelinnumero: ${phone}\n` +
+        `Aiempi kokemus: ${level}\n\n` +
+        `Viesti:\n${message}\n`
+      );
+
+      // Näytä selkeä vahvistusviesti ja avaa sähköpostiohjelma
+      statusBox.classList.remove('hidden');
+      statusBox.innerHTML = 'Kiitos! Sähköpostiohjelmasi avataan nyt viestin lähettämiseksi osoitteeseen <strong>info@lappis.fi</strong>. Voit myös käyttää suoraa linkkiä <a href="https://lappis.fi/yhteystiedot" target="_blank" class="underline font-semibold">lappis.fi/yhteystiedot</a>.';
+
+      window.location.href = `mailto:info@lappis.fi?subject=${subject}&body=${body}`;
+    });
+
+    // Lightbox-galleria
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+    const lightboxClose = document.getElementById('lightboxClose');
+
+    document.querySelectorAll('[data-lightbox-src]').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const src = trigger.getAttribute('data-lightbox-src');
+        const caption = trigger.getAttribute('data-lightbox-caption') || '';
+        lightboxImg.src = src;
+        lightboxImg.alt = caption;
+        lightboxCaption.textContent = caption;
+        lightbox.classList.remove('hidden');
+        lightbox.classList.add('flex');
+        document.body.classList.add('overflow-hidden');
+      });
+    });
+
+    function closeLightbox() {
+      lightbox.classList.add('hidden');
+      lightbox.classList.remove('flex');
+      lightboxImg.src = '';
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !lightbox.classList.contains('hidden')) {
+        closeLightbox();
+      }
+    });
+  </script>
+</body>
+</html>
